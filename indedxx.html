@@ -1,0 +1,1003 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joe's Cake Atelier</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: #fff8f1;
+    color: #38251f;
+}
+
+/* LEFT SIDEBAR */
+.sidebar {
+    width: 245px;
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    background: #fffaf5;
+    border-right: 1px solid #eddfd5;
+    padding: 35px 25px;
+    display: flex;
+    flex-direction: column;
+    z-index: 100;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 8px;
+}
+
+.logo span {
+    display: block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    color: #df7468;
+    letter-spacing: 3px;
+    margin-top: 8px;
+}
+
+.sidebar-caption {
+    font-size: 11px;
+    color: #9c8275;
+    margin-top: 28px;
+    margin-bottom: 15px;
+    letter-spacing: 2px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.sidebar nav a {
+    text-decoration: none;
+    color: #735d54;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 14px 13px;
+    border-radius: 10px;
+    transition: .25s;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+    background: #f9e5dc;
+    color: #c65e53;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+.sidebar-note {
+    background: #f7e9df;
+    padding: 18px;
+    border-radius: 14px;
+    margin-bottom: 20px;
+}
+
+.sidebar-note .emoji {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.sidebar-note h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    margin-bottom: 7px;
+}
+
+.sidebar-note p {
+    font-size: 11px;
+    color: #826b60;
+    line-height: 1.7;
+}
+
+.order-btn {
+    display: block;
+    text-align: center;
+    padding: 14px 12px;
+    background: #e56e65;
+    color: white;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.order-btn:hover {
+    background: #c95147;
+    transform: translateY(-2px);
+}
+
+/* MAIN PAGE */
+.main-content {
+    margin-left: 245px;
+    min-height: 100vh;
+}
+
+/* HERO */
+.hero {
+    min-height: 690px;
+    display: flex;
+    align-items: center;
+    padding: 80px 7%;
+    background:
+        linear-gradient(90deg,
+        rgba(255,246,237,.97) 0%,
+        rgba(255,246,237,.87) 40%,
+        rgba(255,246,237,.2) 100%),
+        url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1800&q=90')
+        center / cover no-repeat;
+}
+
+.hero-content {
+    max-width: 570px;
+    animation: rise .9s ease both;
+}
+
+.eyebrow {
+    display: inline-block;
+    background: #ffe2d7;
+    color: #bb5d51;
+    padding: 10px 15px;
+    border-radius: 30px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(45px, 6vw, 78px);
+    line-height: 1.08;
+    font-weight: 500;
+    margin-bottom: 22px;
+}
+
+.hero h1 em {
+    color: #df7468;
+}
+
+.hero p {
+    font-size: 14px;
+    line-height: 1.9;
+    color: #735d54;
+    max-width: 410px;
+    margin-bottom: 30px;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.secondary-btn {
+    display: inline-block;
+    text-decoration: none;
+    color: #49332d;
+    border: 1px solid #c8a99b;
+    padding: 13px 21px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(255,255,255,.6);
+}
+
+.hero-note {
+    font-size: 11px;
+    color: #735d54;
+    margin-top: 30px;
+}
+
+/* FEATURES */
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 28px 5%;
+    gap: 18px;
+    background: #f5e5d8;
+    text-align: center;
+}
+
+.feature {
+    padding: 8px;
+}
+
+.feature div {
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+.feature h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    margin-bottom: 6px;
+}
+
+.feature p {
+    color: #826c61;
+    font-size: 11px;
+}
+
+/* SECTIONS */
+section.content-section {
+    padding: 80px 6%;
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 40px;
+}
+
+.section-heading .label,
+.about-label {
+    color: #dc7568;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 13px;
+}
+
+.section-heading h2,
+.about-copy h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4vw, 49px);
+    font-weight: 500;
+    margin-bottom: 14px;
+}
+
+.section-heading p {
+    font-size: 12px;
+    line-height: 1.8;
+    color: #816c62;
+}
+
+/* CAKE CARDS */
+.cakes-section {
+    background: #fffaf5;
+}
+
+.cake-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.cake-card {
+    overflow: hidden;
+    border-radius: 15px;
+    background: white;
+    border: 1px solid #f0e5dc;
+    transition: .3s;
+}
+
+.cake-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 35px #643c2615;
+}
+
+.cake-image {
+    height: 220px;
+    overflow: hidden;
+    position: relative;
+    background: #f4e6dc;
+}
+
+.cake-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .5s;
+}
+
+.cake-card:hover img {
+    transform: scale(1.06);
+}
+
+.tag {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: #fff7ef;
+    color: #bc6659;
+    border-radius: 20px;
+    padding: 7px 10px;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.cake-info {
+    padding: 17px;
+}
+
+.cake-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    margin-bottom: 7px;
+}
+
+.cake-info p {
+    font-size: 11px;
+    line-height: 1.6;
+    color: #8b776d;
+    min-height: 35px;
+}
+
+.cake-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.price {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.add-btn {
+    background: #fbe5dd;
+    color: #ad554c;
+    border: 0;
+    border-radius: 25px;
+    padding: 9px 12px;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.add-btn:hover {
+    background: #e56e65;
+    color: white;
+}
+
+/* CUSTOM CAKE */
+.custom-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #f5e5d8;
+    padding: 0 !important;
+}
+
+.custom-copy {
+    padding: 65px 9%;
+    align-self: center;
+}
+
+.custom-copy h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(34px, 4vw, 49px);
+    font-weight: 500;
+    line-height: 1.15;
+    margin-bottom: 18px;
+}
+
+.custom-copy p {
+    color: #806a60;
+    font-size: 12px;
+    line-height: 1.9;
+    margin-bottom: 25px;
+}
+
+.custom-image {
+    min-height: 400px;
+    background: url('https://images.unsplash.com/photo-1535254973040-607b474cb50d?auto=format&fit=crop&w=1100&q=85') center / cover no-repeat;
+}
+
+/* ABOUT */
+.about-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 45px;
+    align-items: center;
+}
+
+.about-image {
+    height: 430px;
+    border-radius: 150px 150px 18px 18px;
+    overflow: hidden;
+    background: #f4e6dc;
+}
+
+.about-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.about-copy p {
+    font-size: 12px;
+    line-height: 1.9;
+    color: #806a60;
+    margin-bottom: 17px;
+}
+
+/* REVIEWS */
+.reviews-section {
+    background: #f9eee5;
+}
+
+.review-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.review-card {
+    padding: 25px;
+    border-radius: 15px;
+    background: #fffaf5;
+    border: 1px solid #f0dfd3;
+}
+
+.stars {
+    color: #e7a54d;
+    margin-bottom: 15px;
+    letter-spacing: 3px;
+}
+
+.review-card p {
+    color: #705b52;
+    font-size: 12px;
+    line-height: 1.9;
+    margin-bottom: 20px;
+}
+
+.review-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+}
+
+/* CONTACT */
+.contact-section {
+    text-align: center;
+    background: #fffaf5;
+}
+
+.contact-box {
+    max-width: 750px;
+    margin: auto;
+    padding: 45px 25px;
+    border-radius: 20px;
+    background: #f8e9df;
+}
+
+.contact-box p {
+    font-size: 12px;
+    line-height: 1.8;
+    color: #806a60;
+    margin-bottom: 25px;
+}
+
+/* FOOTER */
+footer {
+    background: #392720;
+    color: #fff5ec;
+    padding: 35px 6% 20px;
+}
+
+.footer-content {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 25px;
+    padding-bottom: 25px;
+}
+
+.footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+}
+
+.footer-brand span {
+    display: block;
+    font: 10px 'DM Sans', sans-serif;
+    letter-spacing: 3px;
+    color: #f2a096;
+    margin-top: 6px;
+}
+
+.footer-text {
+    max-width: 280px;
+    color: #d8c4b7;
+    font-size: 11px;
+    line-height: 1.8;
+    margin-top: 12px;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.footer-links a {
+    color: #f7e6d9;
+    text-decoration: none;
+    font-size: 11px;
+}
+
+.copyright {
+    border-top: 1px solid #614b40;
+    padding-top: 18px;
+    text-align: center;
+    font-size: 10px;
+    color: #c9b2a4;
+}
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MOBILE SIDEBAR */
+.menu-toggle {
+    display: none;
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    z-index: 200;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 15px;
+    color: white;
+    background: #e56e65;
+    font-size: 19px;
+    cursor: pointer;
+}
+
+@media (max-width: 1100px) {
+    .sidebar {
+        width: 215px;
+        padding: 30px 18px;
+    }
+
+    .main-content {
+        margin-left: 215px;
+    }
+
+    .cake-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hero {
+        min-height: 600px;
+    }
+}
+
+@media (max-width: 700px) {
+    .menu-toggle {
+        display: block;
+    }
+
+    .sidebar {
+        width: 260px;
+        transform: translateX(-100%);
+        transition: transform .3s ease;
+        box-shadow: none;
+        padding-top: 75px;
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+        box-shadow: 15px 0 35px #38251f20;
+    }
+
+    .main-content {
+        margin-left: 0;
+    }
+
+    .hero {
+        min-height: 650px;
+        padding: 75px 7%;
+        background:
+            linear-gradient(90deg,
+            rgba(255,246,237,.95),
+            rgba(255,246,237,.7)),
+            url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1000&q=85')
+            center / cover no-repeat;
+    }
+
+    .hero h1 {
+        font-size: 48px;
+    }
+
+    section.content-section {
+        padding: 60px 5%;
+    }
+
+    .features {
+        grid-template-columns: 1fr;
+    }
+
+    .cake-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .cake-image {
+        height: 160px;
+    }
+
+    .cake-info {
+        padding: 12px;
+    }
+
+    .cake-info h3 {
+        font-size: 16px;
+    }
+
+    .cake-info p {
+        font-size: 10px;
+    }
+
+    .cake-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .custom-section,
+    .about-content {
+        grid-template-columns: 1fr;
+    }
+
+    .custom-copy {
+        padding: 50px 7%;
+    }
+
+    .custom-image {
+        min-height: 300px;
+    }
+
+    .about-content {
+        gap: 30px;
+    }
+
+    .about-image {
+        height: 330px;
+    }
+
+    .review-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-content {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 380px) {
+    .cake-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cake-image {
+        height: 230px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<button class="menu-toggle" onclick="toggleMenu()" aria-label="Open navigation">☰</button>
+
+<aside class="sidebar" id="sidebar">
+    <a href="#home" class="logo" style="text-decoration:none;color:inherit;">
+        JOE'S
+        <span>CAKE ATELIER</span>
+    </a>
+
+    <div class="sidebar-caption">EXPLORE</div>
+
+    <nav>
+        <a class="active" href="#home" onclick="closeMenu()">⌂ &nbsp; Home</a>
+        <a href="#cakes" onclick="closeMenu()">♡ &nbsp; Our Cakes</a>
+        <a href="#custom" onclick="closeMenu()">✿ &nbsp; Custom Cakes</a>
+        <a href="#about" onclick="closeMenu()">✧ &nbsp; Our Story</a>
+        <a href="#reviews" onclick="closeMenu()">☆ &nbsp; Reviews</a>
+        <a href="#contact" onclick="closeMenu()">✉ &nbsp; Contact</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <div class="sidebar-note">
+            <div class="emoji">🍰</div>
+            <h3>A little sweetness?</h3>
+            <p>Make your next celebration extra special with a cake made just for you.</p>
+        </div>
+
+        <a class="order-btn" href="#contact" onclick="closeMenu()">Order Your Cake ↗</a>
+    </div>
+</aside>
+
+<div class="main-content">
+
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <div class="eyebrow">✦ MADE WITH LOVE, BAKED WITH JOY</div>
+                <h1>A little slice of <em>happiness.</em></h1>
+                <p>
+                    Beautiful cakes for life's sweetest moments.
+                    Handcrafted with the finest ingredients, a little
+                    imagination and a whole lot of love.
+                </p>
+                <div class="hero-actions">
+                    <a href="#cakes" class="order-btn">Explore Our Cakes ↗</a>
+                    <a href="#about" class="secondary-btn">Our Story</a>
+                </div>
+                <div class="hero-note">♡ Freshly baked · Thoughtfully decorated · Made for you</div>
+            </div>
+        </section>
+
+        <div class="features">
+            <div class="feature">
+                <div>🎂</div>
+                <h3>Freshly Baked</h3>
+                <p>Small batches, made with care.</p>
+            </div>
+            <div class="feature">
+                <div>🌷</div>
+                <h3>Made with Love</h3>
+                <p>Every detail thoughtfully designed.</p>
+            </div>
+            <div class="feature">
+                <div>🍓</div>
+                <h3>Lovely Ingredients</h3>
+                <p>Delicious flavours in every bite.</p>
+            </div>
+        </div>
+
+        <section class="content-section cakes-section" id="cakes">
+            <div class="section-heading">
+                <div class="label">OUR LITTLE COLLECTION</div>
+                <h2>Cakes worth celebrating.</h2>
+                <p>From everyday treats to once-in-a-lifetime celebrations, find your new favourite.</p>
+            </div>
+
+            <div class="cake-grid">
+                <article class="cake-card">
+                    <div class="cake-image">
+                        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=700&q=85" alt="Chocolate cake" loading="lazy">
+                        <span class="tag">BESTSELLER</span>
+                    </div>
+                    <div class="cake-info">
+                        <h3>Chocolate Dream</h3>
+                        <p>Rich chocolate layers and silky ganache.</p>
+                        <div class="cake-bottom"><span class="price">₹899</span><button class="add-btn" onclick="orderCake('Chocolate Dream')">Order ↗</button></div>
+                    </div>
+                </article>
+
+                <article class="cake-card">
+                    <div class="cake-image">
+                        <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=700&q=85" alt="Berry cake" loading="lazy">
+                    </div>
+                    <div class="cake-info">
+                        <h3>Berry Blush</h3>
+                        <p>Vanilla sponge, berries and fresh cream.</p>
+                        <div class="cake-bottom"><span class="price">₹999</span><button class="add-btn" onclick="orderCake('Berry Blush')">Order ↗</button></div>
+                    </div>
+                </article>
+
+                <article class="cake-card">
+                    <div class="cake-image">
+                        <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=700&q=85" alt="Vanilla dessert" loading="lazy">
+                    </div>
+                    <div class="cake-info">
+                        <h3>Vanilla Cloud</h3>
+                        <p>Delicate vanilla sponge and buttercream.</p>
+                        <div class="cake-bottom"><span class="price">₹799</span><button class="add-btn" onclick="orderCake('Vanilla Cloud')">Order ↗</button></div>
+                    </div>
+                </article>
+
+                <article class="cake-card">
+                    <div class="cake-image">
+                        <img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=700&q=85" alt="Birthday cake" loading="lazy">
+                        <span class="tag">CELEBRATION</span>
+                    </div>
+                    <div class="cake-info">
+                        <h3>Birthday Bloom</h3>
+                        <p>A cheerful cake made for your big day.</p>
+                        <div class="cake-bottom"><span class="price">₹1,199</span><button class="add-btn" onclick="orderCake('Birthday Bloom')">Order ↗</button></div>
+                    </div>
+                </article>
+
+                <article class="cake-card">
+                    <div class="cake-image">
+                        <img src="https://images.unsplash.com/photo-1551879400-111a9087cd86?auto=format&fit=crop&w=700&q=85" alt="Pink celebration cake" loading="lazy">
+                    </div>
+                    <div class="cake-info">
+                        <h3>Pink Petal</h3>
+                        <p>Blush buttercream with floral details.</p>
+                        <div class="cake-bottom"><span class="price">₹1,299</span><button class="add-btn" onclick="orderCake('Pink Petal')">Order ↗</button></div>
+                    </div>
+                </article>
+
+                <article class="cake-card">
+                    <div class="cake-image">
+                        <img src="https://images.unsplash.com/photo-1602351447937-745cb720612f?auto=format&fit=crop&w=700&q=85" alt="Chocolate dessert cake" loading="lazy">
+                    </div>
+                    <div class="cake-info">
+                        <h3>Midnight Cocoa</h3>
+                        <p>Deep cocoa flavour for chocolate lovers.</p>
+                        <div class="cake-bottom"><span class="price">₹1,099</span><button class="add-btn" onclick="orderCake('Midnight Cocoa')">Order ↗</button></div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="content-section custom-section" id="custom">
+            <div class="custom-copy">
+                <div class="about-label">YOUR IDEA, OUR ICING</div>
+                <h2>A cake as unique as your story.</h2>
+                <p>Have a special colour, flavour or design in mind? Let's create a beautiful centrepiece for your celebration.</p>
+                <a href="#contact" class="order-btn" style="display:inline-block;">Create Your Custom Cake ↗</a>
+            </div>
+            <div class="custom-image" role="img" aria-label="Custom celebration cake"></div>
+        </section>
+
+        <section class="content-section" id="about">
+            <div class="about-content">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=900&q=85" alt="Fresh bakery treats" loading="lazy">
+                </div>
+                <div class="about-copy">
+                    <div class="about-label">A LITTLE ABOUT US</div>
+                    <h2>Not just cake. A little bit of magic.</h2>
+                    <p>We believe the sweetest memories are made around a table, sharing something delicious with the people who matter most.</p>
+                    <p>Every cake is thoughtfully created with beautiful details, delicious flavours and a personal touch.</p>
+                    <a href="#contact" class="secondary-btn">Let's Make Something Sweet</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section reviews-section" id="reviews">
+            <div class="section-heading">
+                <div class="label">SWEET WORDS</div>
+                <h2>Made with love, loved by you.</h2>
+                <p>A little sweetness goes a long way.</p>
+            </div>
+            <div class="review-grid">
+                <article class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"The cake looked beautiful and tasted even better. Every little detail was perfect!"</p>
+                    <h4>Happy Customer</h4>
+                </article>
+                <article class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"The flavour was incredible, and the design was exactly what we imagined."</p>
+                    <h4>Celebration Customer</h4>
+                </article>
+                <article class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"Such a lovely cake and a wonderful experience. Definitely ordering again."</p>
+                    <h4>Returning Customer</h4>
+                </article>
+            </div>
+        </section>
+
+        <section class="content-section contact-section" id="contact">
+            <div class="contact-box">
+                <div class="section-heading" style="margin-bottom:20px;">
+                    <div class="label">LET'S MAKE IT SWEET</div>
+                    <h2>Something to celebrate?</h2>
+                    <p>Birthday, wedding, anniversary or simply because — we'd love to help.</p>
+                </div>
+                <button class="order-btn" onclick="contactUs()">Enquire About Your Cake ↗</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div>
+                <div class="footer-brand">JOE'S <span>CAKE ATELIER</span></div>
+                <p class="footer-text">Little moments, lovely memories and cakes made with love.</p>
+            </div>
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#cakes">Our Cakes</a>
+                <a href="#custom">Custom Cakes</a>
+            </div>
+            <div class="footer-links">
+                <a href="#about">Our Story</a>
+                <a href="#reviews">Reviews</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
+        <div class="copyright">© 2026 Joe's Cake Atelier. Made with ♡ and a little sugar.</div>
+    </footer>
+
+</div>
+
+<script>
+function toggleMenu() {
+    document.getElementById("sidebar").classList.toggle("open");
+}
+
+function closeMenu() {
+    document.getElementById("sidebar").classList.remove("open");
+}
+
+function orderCake(cakeName) {
+    const number = ""; // Add your WhatsApp number with country code.
+    const message = "Hi! I would like to enquire about " + cakeName + ". Please share the sizes, prices and delivery details.";
+
+    if (number.trim()) {
+        window.open("https://wa.me/" + number + "?text=" + encodeURIComponent(message), "_blank");
+    } else {
+        alert(message + "\n\nAdd your WhatsApp number in the code to enable direct ordering.");
+    }
+}
+
+function contactUs() {
+    const number = ""; // Add your WhatsApp number with country code.
+    const message = "Hi Joe's Cake Atelier! I would like to enquire about a custom cake.";
+
+    if (number.trim()) {
+        window.open("https://wa.me/" + number + "?text=" + encodeURIComponent(message), "_blank");
+    } else {
+        alert(message + "\n\nAdd your WhatsApp number in the code to enable direct enquiries.");
+    }
+}
+
+const sections = document.querySelectorAll("main section[id]");
+const navLinks = document.querySelectorAll(".sidebar nav a");
+
+window.addEventListener("scroll", () => {
+    let current = "home";
+
+    sections.forEach(section => {
+        if (window.scrollY >= section.offsetTop - 180) {
+            current = section.id;
+        }
+    });
+
+    navLinks.forEach(link => {
+        link.classList.toggle(
+            "active",
+            link.getAttribute("href") === "#" + current
+        );
+    });
+});
+</script>
+
+</body>
+</html>
+```

@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joe's Cake Atelier | Made of Little Joys</title>
+<meta name="description" content="Discover handmade cakes, signature flavours and custom celebration cakes at Joe's Cake Atelier.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+:root{
+ --cream:#fff8ee;--ink:#291611;--coral:#ff5638;
+ --pink:#f5c8c6;--yellow:#f9d75e;--green:#dce8cd;
+ --muted:#80695e;--line:#29161120;--white:#fff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.wrap{width:min(1320px,90%);margin:auto}
+h1,h2,h3,h4{font-family:'Playfair Display',serif;font-weight:600;letter-spacing:-1px}
+h1{font-size:clamp(50px,7.2vw,100px);line-height:.99}
+h2{font-size:clamp(36px,5vw,65px);line-height:1.08}
+h3{font-size:26px}
+p{line-height:1.85}
+.italic{color:var(--coral);font-style:italic}
+.eyebrow{font-size:10px;font-weight:800;letter-spacing:3px;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.eyebrow:before{content:"";width:24px;height:2px;background:var(--coral)}
+.btn{border:0;background:var(--coral);color:white;padding:15px 22px;display:inline-flex;align-items:center;justify-content:center;gap:10px;font-size:10px;letter-spacing:1px;font-weight:800;text-transform:uppercase;border-radius:3px;transition:.25s}
+.btn:hover{background:var(--ink);transform:translateY(-3px)}
+.btn.dark{background:var(--ink)}
+.btn.dark:hover{background:var(--coral)}
+.btn.outline{background:transparent;border:1px solid var(--ink);color:var(--ink)}
+.btn.outline:hover{background:var(--ink);color:white}
+.announcement{background:var(--ink);color:white;text-align:center;padding:11px 10px;font-size:10px;letter-spacing:2px}
+.announcement span{color:var(--yellow)}
+header{height:82px;padding:0 5%;display:flex;justify-content:space-between;align-items:center;gap:25px;position:sticky;top:0;z-index:50;background:var(--cream);border-bottom:1px solid var(--line)}
+.logo{font-family:'Playfair Display',serif;font-size:27px;font-weight:700;line-height:1}
+.logo b{color:var(--coral)}
+.logo small{display:block;font:9px 'DM Sans',sans-serif;letter-spacing:3px;margin-top:6px}
+nav{display:flex;align-items:center;gap:25px}
+nav a{font-size:10px;font-weight:800;transition:.2s}
+nav a:hover{color:var(--coral)}
+.header-actions{display:flex;align-items:center;gap:10px}
+.icon-btn{width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:transparent;font-size:18px;position:relative}
+.count{position:absolute;right:-3px;top:-4px;width:18px;height:18px;border-radius:50%;background:var(--coral);color:white;font:10px 'DM Sans';display:grid;place-items:center}
+.menu-btn{display:none}
+.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:35px;padding-top:55px;padding-bottom:85px;min-height:670px}
+.hero-copy .eyebrow{margin-bottom:25px}
+.hero h1 .stroke{color:transparent;-webkit-text-stroke:1.4px var(--ink)}
+.hero-copy>p{max-width:435px;font-size:13px;color:var(--muted);margin:25px 0}
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap}
+.hero-proof{display:flex;align-items:center;gap:12px;margin-top:36px;font-size:10px;color:var(--muted)}
+.proof-icons{display:flex}
+.proof-icons span{width:30px;height:30px;border-radius:50%;border:2px solid var(--cream);display:grid;place-items:center;background:var(--pink);margin-right:-7px}
+.hero-art{position:relative;min-height:510px;display:grid;place-items:center}
+.hero-blob{position:absolute;width:86%;height:86%;background:var(--yellow);border-radius:50% 48% 42% 56%;transform:rotate(-9deg);animation:blob 8s ease-in-out infinite}
+.hero-photo{position:relative;width:82%;height:430px;overflow:hidden;border-radius:48% 48% 8px 8px;transform:rotate(2deg);box-shadow:15px 17px 0 var(--coral);background:var(--pink)}
+.hero-photo img{transition:transform .7s}
+.hero-photo:hover img{transform:scale(1.06)}
+.sticker{position:absolute;z-index:2;right:0;top:8%;width:105px;height:105px;border-radius:50%;background:var(--coral);color:white;display:grid;place-items:center;text-align:center;font-size:10px;letter-spacing:1px;font-weight:800;line-height:1.7;transform:rotate(12deg);border:2px dashed #ffffff80}
+.floating-card{position:absolute;z-index:3;bottom:8%;left:0;background:white;padding:15px 20px;box-shadow:0 10px 30px #29161115;transform:rotate(-4deg)}
+.floating-card small{display:block;font-size:9px;letter-spacing:2px;color:var(--muted)}
+.floating-card strong{font:22px 'Playfair Display'}
+@keyframes blob{50%{border-radius:43% 57% 56% 44%}}
+.ticker{background:var(--coral);color:white;overflow:hidden;padding:16px 0;transform:rotate(-1deg) scale(1.02)}
+.ticker-track{display:flex;width:max-content;animation:ticker 28s linear infinite}
+.ticker span{font:italic 22px 'Playfair Display';padding:0 25px}
+.ticker b{color:var(--yellow)}
+@keyframes ticker{to{transform:translateX(-50%)}}
+.section{padding:100px 0}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:38px}
+.section-head h2{margin-top:15px}
+.section-head>p{max-width:350px;color:var(--muted);font-size:12px}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.category-card{position:relative;min-height:250px;overflow:hidden;background:var(--pink);border-radius:4px}
+.category-card img{position:absolute;inset:0;transition:.6s}
+.category-card:hover img{transform:scale(1.08)}
+.category-card:after{content:"";position:absolute;inset:30% 0 0;background:linear-gradient(transparent,#1b0d0dcc)}
+.category-text{position:absolute;z-index:2;left:20px;right:15px;bottom:20px;color:white}
+.category-text small{font-size:9px;letter-spacing:2px}
+.category-text h3{font-size:27px;margin:6px 0}
+.category-text span{font-size:10px;font-weight:800}
+.shop-section{background:#fffdf8}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.filter{background:transparent;border:1px solid var(--line);border-radius:30px;padding:10px 16px;font-size:10px;font-weight:800}
+.filter.active,.filter:hover{background:var(--ink);color:white}
+.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 17px}
+.product-card{min-width:0;animation:rise .5s both}
+.product-photo{height:285px;background:#f1d4c2;position:relative;overflow:hidden;border-radius:4px}
+.product-photo img{transition:transform .55s}
+.product-card:hover .product-photo img{transform:scale(1.07)}
+.product-label{position:absolute;left:11px;top:11px;padding:7px 9px;background:var(--yellow);font-size:8px;letter-spacing:1px;font-weight:800}
+.add-btn{position:absolute;right:11px;bottom:11px;width:42px;height:42px;border:0;border-radius:50%;background:white;font-size:23px;transition:.2s;box-shadow:0 5px 20px #29161118}
+.add-btn:hover{background:var(--coral);color:white;transform:rotate(90deg)}
+.product-info{padding:14px 2px}
+.product-type{font-size:9px;letter-spacing:2px;color:var(--muted);font-weight:800}
+.product-info h3{font-size:20px;margin:7px 0}
+.product-info p{font-size:11px;color:var(--muted);line-height:1.7}
+.product-bottom{display:flex;justify-content:space-between;align-items:center;gap:5px;margin-top:12px}
+.price{font-weight:800;font-size:14px}
+.rating{font-size:10px;color:#8b7063}
+.view-all{text-align:center;margin-top:40px}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.flavour-section{background:var(--pink)}
+.flavour-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:60px;align-items:center}
+.flavour-copy>p{color:#765950;font-size:13px;margin:20px 0}
+.flavour-options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.flavour-option{border:1px solid #29161124;padding:19px;background:#fff8ee;display:flex;align-items:center;gap:12px;text-align:left;transition:.2s}
+.flavour-option:hover,.flavour-option.active{border-color:var(--coral);background:white;transform:translateY(-2px)}
+.flavour-option .emoji{font-size:29px}
+.flavour-option strong{font-size:12px;display:block}
+.flavour-option small{font-size:10px;color:var(--muted);display:block;margin-top:5px}
+.flavour-result{margin-top:15px;padding:20px;background:var(--yellow);font-size:12px;line-height:1.8}
+.story{background:var(--ink);color:var(--cream)}
+.story-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
+.story-photo{height:480px;position:relative}
+.story-photo:before{content:"";position:absolute;left:-15px;bottom:-15px;width:65%;height:60%;background:var(--coral)}
+.story-photo img{position:relative;z-index:1}
+.story-copy .eyebrow{color:var(--yellow)}
+.story-copy h2{margin-top:22px}
+.story-copy>p{font-size:13px;color:#c9b7ac;margin:23px 0}
+.values{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:35px}
+.value{border-top:1px solid #ffffff35;padding-top:14px}
+.value strong{display:block;font-size:10px;color:var(--yellow);margin-bottom:8px}
+.value span{font-size:10px;color:#c9b7ac;line-height:1.7}
+.process-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.process-card{border:1px solid var(--line);padding:28px;background:#fffdf8;transition:.25s}
+.process-card:hover{transform:translateY(-5px);box-shadow:0 15px 35px #2916110b}
+.process-number{font:italic 40px 'Playfair Display';color:var(--coral)}
+.process-card h3{font-size:23px;margin:16px 0 10px}
+.process-card p{font-size:12px;color:var(--muted)}
+.occasions{background:var(--yellow)}
+.occasion-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.occasion{height:365px;position:relative;overflow:hidden;background:var(--pink)}
+.occasion img{transition:.6s}
+.occasion:hover img{transform:scale(1.07)}
+.occasion:after{content:"";position:absolute;inset:30% 0 0;background:linear-gradient(transparent,#170b08d9)}
+.occasion-copy{position:absolute;z-index:2;bottom:25px;left:23px;right:20px;color:white}
+.occasion-copy small{font-size:9px;letter-spacing:2px}
+.occasion-copy h3{font-size:30px;margin:7px 0 12px}
+.occasion-copy a{font-size:10px;font-weight:800;border-bottom:1px solid white;padding-bottom:4px}
+.custom-section{background:var(--green)}
+.custom-grid{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}
+.custom-copy>p{max-width:440px;font-size:13px;color:#59644f;margin:22px 0}
+.custom-photo{height:450px;position:relative;background:var(--pink)}
+.custom-photo img{position:absolute;inset:0}
+.custom-tag{position:absolute;right:17px;bottom:18px;background:var(--cream);padding:18px;transform:rotate(3deg)}
+.custom-tag small{display:block;font-size:9px;letter-spacing:2px}
+.custom-tag strong{font:22px 'Playfair Display'}
+.reviews{background:var(--cream);text-align:center}
+.reviews .eyebrow{justify-content:center}
+.review-stars{color:var(--coral);letter-spacing:5px;margin:24px 0}
+.review-quote{font:italic clamp(27px,4.3vw,47px)/1.35 'Playfair Display';max-width:870px;margin:auto}
+.review-quote span{color:var(--coral)}
+.review-by{font-size:10px;letter-spacing:2px;margin-top:25px;color:var(--muted)}
+.review-dots{display:flex;justify-content:center;gap:8px;margin-top:25px}
+.review-dot{width:8px;height:8px;border-radius:50%;border:0;background:#d8c8bb}
+.review-dot.active{background:var(--coral)}
+.faq{background:#fffdf8}
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:65px}
+.faq-intro p{font-size:13px;color:var(--muted);margin-top:20px}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-question{width:100%;border:0;background:transparent;padding:20px 0;display:flex;justify-content:space-between;gap:15px;text-align:left;font-size:13px;font-weight:800;color:var(--ink)}
+.faq-question span{font-size:20px;color:var(--coral)}
+.faq-answer{display:none;font-size:12px;line-height:1.9;color:var(--muted);padding:0 0 20px;max-width:600px}
+.faq-item.open .faq-answer{display:block}
+.newsletter{background:var(--coral);color:white;padding:65px 0}
+.newsletter-inner{display:flex;justify-content:space-between;align-items:center;gap:30px}
+.newsletter h2{font-size:clamp(30px,4vw,48px)}
+.newsletter p{font-size:12px;color:#fff0e8;margin-top:10px}
+.newsletter form{display:flex;width:min(430px,100%);border-bottom:1px solid white;padding-bottom:9px}
+.newsletter input{flex:1;min-width:0;border:0;outline:none;background:transparent;color:white;font-size:12px}
+.newsletter input::placeholder{color:#ffe2d7}
+.newsletter form button{background:transparent;border:0;color:white;font-size:10px;font-weight:800}
+footer{background:var(--ink);color:var(--cream);padding:60px 0 25px}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:35px;padding-bottom:40px}
+.footer-brand p{max-width:250px;color:#c9b7ac;font-size:12px;margin-top:18px}
+.footer-col strong{display:block;color:var(--yellow);font-size:10px;letter-spacing:2px;margin-bottom:18px}
+.footer-col a,.footer-col p{display:block;color:#c9b7ac;font-size:11px;margin-bottom:13px}
+.footer-col a:hover{color:white}
+.footer-bottom{border-top:1px solid #ffffff26;padding-top:20px;display:flex;justify-content:space-between;gap:20px;color:#b5a095;font-size:10px}
+.back-top{position:fixed;bottom:20px;right:20px;z-index:30;width:43px;height:43px;border:0;border-radius:50%;background:var(--coral);color:white;font-size:19px;box-shadow:0 5px 20px #29161120}
+.drawer-bg,.modal{position:fixed;inset:0;background:#170b08aa;z-index:100;opacity:0;pointer-events:none;transition:.3s}
+.drawer-bg.open{opacity:1;pointer-events:auto}
+.drawer{position:absolute;right:0;top:0;width:min(430px,100%);height:100%;overflow:auto;background:var(--cream);padding:28px;transform:translateX(100%);transition:.3s}
+.drawer-bg.open .drawer{transform:translateX(0)}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.drawer-head h3{font-size:26px}
+.close-btn{border:0;background:transparent;font-size:28px}
+.cart-item{display:grid;grid-template-columns:70px 1fr auto;gap:12px;align-items:center;margin:20px 0}
+.cart-item img{height:70px;border-radius:3px}
+.cart-item h4{font-size:13px}
+.cart-item p{font-size:11px;color:var(--muted)}
+.remove{border:0;background:transparent;color:var(--coral);font-size:10px}
+.cart-total{display:flex;justify-content:space-between;font-weight:800;border-top:1px solid var(--line);padding:20px 0}
+.cart-empty{text-align:center;padding:45px 0;color:var(--muted);font-size:13px}
+.modal{display:grid;place-items:center;padding:20px;overflow:auto}
+.modal.open{opacity:1;pointer-events:auto}
+.modal-card{position:relative;background:var(--cream);padding:32px;width:min(550px,100%);max-height:90vh;overflow:auto;transform:translateY(15px);transition:.3s}
+.modal.open .modal-card{transform:translateY(0)}
+.modal-card h3{font-size:35px;margin:15px 0}
+.modal-card>p{font-size:12px;color:var(--muted);margin-bottom:22px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.field{display:flex;flex-direction:column;gap:7px;margin-bottom:8px}
+.field.full{grid-column:1/-1}
+.field label{font-size:9px;letter-spacing:1px;font-weight:800;text-transform:uppercase}
+.field input,.field select,.field textarea{padding:12px;border:1px solid var(--line);background:white;outline-color:var(--coral);width:100%;font-size:12px}
+.field textarea{min-height:90px;resize:vertical}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);z-index:150;background:var(--ink);color:white;padding:14px 22px;font-size:12px;opacity:0;pointer-events:none;transition:.3s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.image-fallback{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(135deg,var(--yellow),var(--pink));font-size:65px}
+@media(max-width:1000px){
+ nav{gap:13px}
+ nav a{font-size:9px}
+ .header-actions>.btn{display:none}
+ .products{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .product-photo{height:320px}
+ .categories{grid-template-columns:repeat(2,1fr)}
+ .story-grid,.flavour-grid,.custom-grid{gap:35px}
+ .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:650px){
+ .wrap{width:90%}
+ header{height:72px;padding:0 5%;gap:10px}
+ .logo{font-size:23px}
+ .menu-btn{display:block}
+ nav{display:none;position:absolute;top:71px;left:0;right:0;padding:25px;background:var(--cream);border-bottom:1px solid var(--line);align-items:flex-start;flex-direction:column;gap:20px}
+ nav.open{display:flex}
+ nav a{font-size:11px}
+ .hero{grid-template-columns:1fr;padding-top:50px;padding-bottom:55px;gap:15px}
+ h1{font-size:58px}
+ .hero-art{min-height:385px}
+ .hero-photo{height:335px;width:82%}
+ .sticker{width:85px;height:85px;font-size:8px}
+ .floating-card{left:0;bottom:6%}
+ .section{padding:70px 0}
+ .section-head{align-items:flex-start;flex-direction:column}
+ .categories{gap:10px}
+ .category-card{min-height:210px}
+ .category-text{left:12px;bottom:13px}
+ .category-text h3{font-size:21px}
+ .products{gap:23px 12px}
+ .product-photo{height:220px}
+ .product-info h3{font-size:17px}
+ .product-info p{font-size:10px}
+ .product-label{font-size:7px;left:6px;top:6px;padding:6px}
+ .add-btn{width:35px;height:35px;right:6px;bottom:6px}
+ .flavour-grid,.story-grid,.custom-grid,.faq-grid{grid-template-columns:1fr}
+ .flavour-grid,.story-grid,.custom-grid,.faq-grid{gap:30px}
+ .flavour-options{gap:8px}
+ .flavour-option{padding:13px;gap:8px}
+ .flavour-option .emoji{font-size:24px}
+ .story-photo{height:340px;margin:0 10px 12px}
+ .values{gap:10px}
+ .value span{font-size:9px}
+ .process-grid{grid-template-columns:1fr}
+ .occasion-grid{grid-template-columns:1fr}
+ .occasion{height:330px}
+ .custom-photo{height:340px}
+ .newsletter-inner{flex-direction:column;align-items:flex-start}
+ .newsletter form{max-width:100%}
+ .footer-grid{grid-template-columns:1fr 1fr;gap:28px 16px}
+ .footer-brand{grid-column:1/-1}
+ .footer-bottom{flex-direction:column}
+ .form-grid{grid-template-columns:1fr}
+ .field.full{grid-column:auto}
+ .modal-card{padding:25px 20px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+
+<body>
+<div class="announcement">MADE WITH LOVE, ICING & A LITTLE MAGIC <span>✳</span> EVERY SLICE TELLS A STORY</div>
+
+<header>
+ <a href="#home" class="logo">joe's<b>.</b><small>CAKE ATELIER</small></a>
+ <nav id="nav">
+  <a href="#home">HOME</a>
+  <a href="#collections">COLLECTIONS</a>
+  <a href="#shop">SHOP CAKES</a>
+  <a href="#story">OUR STORY</a>
+  <a href="#occasions">CELEBRATE</a>
+  <a href="#contact">CONTACT</a>
+ </nav>
+ <div class="header-actions">
+  <button class="btn" onclick="openCustom()">DESIGN YOUR CAKE ↗</button>
+  <button class="icon-btn" onclick="openCart()" aria-label="Shopping bag">♧<span class="count" id="cartCount">0</span></button>
+  <button class="icon-btn menu-btn" onclick="document.getElementById('nav').classList.toggle('open')" aria-label="Open menu">☰</button>
+ </div>
+</header>
+
+<main>
+<section class="hero wrap" id="home">
+ <div class="hero-copy">
+  <div class="eyebrow">A LITTLE EXTRA SOMETHING</div>
+  <h1>Life's better<br>with <span class="italic">a little</span><br><span class="stroke">extra cake.</span></h1>
+  <p>For the candle wishers, the first-bite photographers, the “just one more slice” people. Discover cakes made to make ordinary moments feel extraordinary.</p>
+  <div class="hero-buttons">
+   <a href="#shop" class="btn">FIND YOUR HAPPY ↗</a>
+   <button class="btn dark" onclick="openCustom()">CREATE YOUR OWN ✳</button>
+  </div>
+  <div class="hero-proof">
+   <div class="proof-icons"><span>🍓</span><span>🍒</span><span>🍰</span></div>
+   <div><strong style="color:var(--ink)">Baked with heart.</strong><br>Made for your moments.</div>
+  </div>
+ </div>
+ <div class="hero-art">
+  <div class="hero-blob"></div>
+  <div class="hero-photo"><img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1000&q=85" alt="Beautiful layered celebration cake" onerror="imageFallback(this,'🎂')"></div>
+  <div class="sticker">HANDMADE<br>HAPPINESS<br>✳ EVERY DAY</div>
+  <div class="floating-card"><small>YOUR NEXT OBSESSION</small><strong>One more slice.</strong></div>
+ </div>
+</section>
+
+<div class="ticker"><div class="ticker-track">
+ <span>Good cake. Good mood.</span><b>✳</b><span>Made for the moment.</span><b>✳</b><span>Life's better with cake.</span><b>✳</b><span>Good cake. Good mood.</span><b>✳</b><span>Made for the moment.</span><b>✳</b><span>Life's better with cake.</span><b>✳</b>
+</div></div>
+
+<section class="section wrap" id="collections">
+ <div class="section-head">
+  <div><div class="eyebrow">A WORLD OF SWEETNESS</div><h2>Find your kind<br>of <span class="italic">celebration.</span></h2></div>
+  <p>Every occasion has a flavour. Every feeling deserves a little frosting. Pick your mood and let the good stuff begin.</p>
+ </div>
+ <div class="categories">
+  <a class="category-card" href="#shop" onclick="chooseFilter('chocolate')">
+   <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=600&q=80" alt="Chocolate cake" loading="lazy" onerror="imageFallback(this,'🍫')">
+   <div class="category-text"><small>FOR THE CHOCOHOLICS</small><h3>Chocolate Club.</h3><span>EXPLORE THE MOOD ↗</span></div>
+  </a>
+  <a class="category-card" href="#shop" onclick="chooseFilter('fruit')">
+   <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=600&q=80" alt="Fruit cake" loading="lazy" onerror="imageFallback(this,'🍓')">
+   <div class="category-text"><small>FRESH & FRUITY</small><h3>Berry Lovely.</h3><span>EXPLORE THE MOOD ↗</span></div>
+  </a>
+  <a class="category-card" href="#shop" onclick="chooseFilter('classic')">
+   <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=600&q=80" alt="Classic cake" loading="lazy" onerror="imageFallback(this,'🧁')">
+   <div class="category-text"><small>THE FOREVER FAVOURITES</small><h3>Classic Crush.</h3><span>EXPLORE THE MOOD ↗</span></div>
+  </a>
+  <a class="category-card" href="#shop" onclick="chooseFilter('celebration')">
+   <img src="https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&w=600&q=80" alt="Celebration cake" loading="lazy" onerror="imageFallback(this,'🎉')">
+   <div class="category-text"><small>GO BIG OR GO HOME</small><h3>Main Character.</h3><span>EXPLORE THE MOOD ↗</span></div>
+  </a>
+ </div>
+</section>
+
+<section class="section shop-section" id="shop">
+ <div class="wrap">
+  <div class="section-head">
+   <div><div class="eyebrow">THE CAKE LINE-UP</div><h2>Meet the <span class="italic">sweethearts.</span></h2></div>
+   <p>Our kind of love language comes in layers. Browse the favourites, pick your flavour and make room for a little happiness.</p>
+  </div>
+  <div class="filters" id="filters">
+   <button class="filter active" data-filter="all">ALL THE GOODNESS</button>
+   <button class="filter" data-filter="chocolate">CHOCOLATE</button>
+   <button class="filter" data-filter="fruit">FRUITY</button>
+   <button class="filter" data-filter="classic">CLASSICS</button>
+   <button class="filter" data-filter="celebration">CELEBRATION</button>
+  </div>
+  <div class="products" id="products"></div>
+  <div class="view-all"><button class="btn outline" onclick="showToast('You are viewing our full available collection ✳')">MADE WITH LOVE, ALWAYS ✳</button></div>
+ </div>
+</section>
+
+<section class="section flavour-section" id="flavours">
+ <div class="wrap flavour-grid">
+  <div class="flavour-copy">
+   <div class="eyebrow">YOUR TASTE, YOUR RULES</div>
+   <h2>Tell us your<br><span class="italic">sweet side.</span></h2>
+   <p>Chocolate loyalist? Fruit enthusiast? Classic-at-heart? Choose your craving and discover a little inspiration for your next cake moment.</p>
+   <div class="flavour-result" id="flavourResult"><strong>Your flavour story starts here.</strong><br>Choose a flavour mood to see your match.</div>
+  </div>
+  <div class="flavour-options">
+   <button class="flavour-option" onclick="pickFlavour(this,'chocolate')"><span class="emoji">🍫</span><span><strong>Chocolate Everything</strong><small>Rich, deep & indulgent</small></span></button>
+   <button class="flavour-option" onclick="pickFlavour(this,'fruit')"><span class="emoji">🍓</span><span><strong>Fresh & Fruity</strong><small>Bright, fresh & playful</small></span></button>
+   <button class="flavour-option" onclick="pickFlavour(this,'classic')"><span class="emoji">🍦</span><span><strong>Classic Comfort</strong><small>Timeless crowd-pleasers</small></span></button>
+   <button class="flavour-option" onclick="pickFlavour(this,'celebration')"><span class="emoji">🎉</span><span><strong>Make It Extra</strong><small>Statement-making cakes</small></span></button>
+  </div>
+ </div>
+</section>
+
+<section class="section story" id="story">
+ <div class="wrap story-grid">
+  <div class="story-photo">
+   <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=900&q=85" alt="Beautiful handmade dessert" loading="lazy" onerror="imageFallback(this,'🧁')">
+  </div>
+  <div class="story-copy">
+   <div class="eyebrow">A LITTLE ABOUT OUR BIG LOVE</div>
+   <h2>We take cake<br>very <span class="italic">seriously.</span><br>Ourselves? Not so much.</h2>
+   <p>We believe a cake can be more than dessert. It can be the centre of a birthday table, a surprise that says “I thought of you”, or the sweetest way to turn a regular Tuesday around.</p>
+   <p>At Joe's Cake Atelier, the magic lives in the details — the textures, the colours, the thoughtful finishing touches and the moment someone sees their cake for the first time.</p>
+   <button class="btn" onclick="openCustom()">LET'S CREATE A MEMORY ↗</button>
+   <div class="values">
+    <div class="value"><strong>01 / THE CRAFT</strong><span>Thoughtful details in every creation.</span></div>
+    <div class="value"><strong>02 / THE FLAVOUR</strong><span>Sweet moments worth remembering.</span></div>
+    <div class="value"><strong>03 / THE FEELING</strong><span>Made to bring people together.</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section wrap" id="promise">
+ <div class="section-head">
+  <div><div class="eyebrow">THE JOE'S WAY</div><h2>Little details.<br><span class="italic">Big feelings.</span></h2></div>
+  <p>From the first idea to the first slice, we want your cake experience to feel as special as the occasion itself.</p>
+ </div>
+ <div class="process-grid">
+  <article class="process-card"><div class="process-number">01.</div><h3>Made for you.</h3><p>Choose a favourite from the collection or share your custom cake idea. Your occasion and preferences help shape the creation.</p></article>
+  <article class="process-card"><div class="process-number">02.</div><h3>Details matter.</h3><p>Think flavours, finishing touches, colours and the little personal details that make a celebration feel like yours.</p></article>
+  <article class="process-card"><div class="process-number">03.</div><h3>Make the moment.</h3><p>Confirm your order details and arrangements with the bakery, then get ready for the candles, photos and first slice.</p></article>
+ </div>
+</section>
+
+<section class="section occasions" id="occasions">
+ <div class="wrap">
+  <div class="section-head">
+   <div><div class="eyebrow">GIVE THE DAY A PLOT TWIST</div><h2>What's the <span class="italic">occasion?</span></h2></div>
+   <p>Big milestone or a tiny win, we think life gives us more reasons to celebrate than we realise.</p>
+  </div>
+  <div class="occasion-grid">
+   <article class="occasion">
+    <img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=800&q=85" alt="Birthday cake" loading="lazy" onerror="imageFallback(this,'🎂')">
+    <div class="occasion-copy"><small>ANOTHER TRIP AROUND THE SUN</small><h3>Birthday energy.</h3><a href="#shop" onclick="chooseFilter('celebration')">FIND THE BIRTHDAY CAKE ↗</a></div>
+   </article>
+   <article class="occasion">
+    <img src="https://images.unsplash.com/photo-1535254973040-607b474cb50d?auto=format&fit=crop&w=800&q=85" alt="Elegant celebration cake" loading="lazy" onerror="imageFallback(this,'💍')">
+    <div class="occasion-copy"><small>THE BIG YES</small><h3>Love, layered.</h3><a href="#" onclick="openCustom();return false">MAKE IT EXTRA SPECIAL ↗</a></div>
+   </article>
+   <article class="occasion">
+    <img src="https://images.unsplash.com/photo-1558301211-0d8c8ddee6ec?auto=format&fit=crop&w=800&q=85" alt="Sweet treat" loading="lazy" onerror="imageFallback(this,'🍰')">
+    <div class="occasion-copy"><small>NO REASON REQUIRED</small><h3>Just because.</h3><a href="#shop">TREAT YOURSELF ↗</a></div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="section custom-section" id="custom">
+ <div class="wrap custom-grid">
+  <div class="custom-copy">
+   <div class="eyebrow">YOUR IDEA. OUR ICING.</div>
+   <h2>Dream it.<br>We'll <span class="italic">bake it.</span></h2>
+   <p>Got a colour palette, a favourite flavour, a Pinterest board or a wonderfully chaotic idea? Tell us what you're imagining. Let's create a cake that feels unmistakably yours.</p>
+   <p>Share the occasion, preferred size, colours, flavour ideas and date. We'll help you prepare a clear custom cake enquiry.</p>
+   <button class="btn dark" onclick="openCustom()">START YOUR CUSTOM ORDER ↗</button>
+  </div>
+  <div class="custom-photo">
+   <img src="https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&w=900&q=85" alt="Custom decorated cake" loading="lazy" onerror="imageFallback(this,'🎂')">
+   <div class="custom-tag"><small>MADE FOR YOUR MOMENT</small><strong>One of one. Just you.</strong></div>
+  </div>
+ </div>
+</section>
+
+<section class="section reviews" id="reviews">
+ <div class="wrap">
+  <div class="eyebrow">A LITTLE SWEET TALK</div>
+  <div class="review-stars">★★★★★</div>
+  <blockquote class="review-quote" id="reviewQuote">“The best celebrations aren't always the biggest. Sometimes they're just <span>one perfect slice</span> shared with your favourite people.”</blockquote>
+  <div class="review-by" id="reviewBy">THE JOE'S CAKE ATELIER PHILOSOPHY</div>
+  <div class="review-dots">
+   <button class="review-dot active" onclick="showReview(0)" aria-label="Review one"></button>
+   <button class="review-dot" onclick="showReview(1)" aria-label="Review two"></button>
+   <button class="review-dot" onclick="showReview(2)" aria-label="Review three"></button>
+  </div>
+  <p style="font-size:10px;color:var(--muted);margin-top:20px">Customer review quotes can be added here once verified feedback is available.</p>
+ </div>
+</section>
+
+<section class="section faq" id="faq">
+ <div class="wrap faq-grid">
+  <div class="faq-intro">
+   <div class="eyebrow">GOOD TO KNOW</div>
+   <h2>A few sweet<br><span class="italic">answers.</span></h2>
+   <p>Got questions before you order? Here are some useful starting points. Confirm final details with the bakery before placing an order.</p>
+   <button class="btn outline" style="margin-top:22px" onclick="openCustom()">ASK ABOUT YOUR CAKE ↗</button>
+  </div>
+  <div>
+   <div class="faq-item open">
+    <button class="faq-question" onclick="toggleFaq(this)">Can I customise my cake? <span>−</span></button>
+    <div class="faq-answer">Yes, you can use the custom cake enquiry form to describe your preferred flavour, design, colours, occasion and serving size. The bakery will need to confirm what is possible.</div>
+   </div>
+   <div class="faq-item">
+    <button class="faq-question" onclick="toggleFaq(this)">How far in advance should I order? <span>+</span></button>
+    <div class="faq-answer">Lead times depend on the cake design, size and bakery availability. For elaborate celebration cakes, enquiring early is a good idea. Confirm the required notice period when placing your enquiry.</div>
+   </div>
+   <div class="faq-item">
+    <button class="faq-question" onclick="toggleFaq(this)">Can I choose a flavour and size? <span>+</span></button>
+    <div class="faq-answer">You can include your flavour and serving preferences in the custom enquiry. Available flavours, sizes and prices should be confirmed by the bakery.</div>
+   </div>
+   <div class="faq-item">
+    <button class="faq-question" onclick="toggleFaq(this)">Do you offer delivery? <span>+</span></button>
+    <div class="faq-answer">Delivery coverage, fees and available time slots depend on your bakery's actual arrangements. Contact the bakery to confirm delivery availability for your location.</div>
+   </div>
+   <div class="faq-item">
+    <button class="faq-question" onclick="toggleFaq(this)">How do I confirm my order? <span>+</span></button>
+    <div class="faq-answer">Submit your enquiry details, then confirm availability, final pricing, payment arrangements and collection or delivery details directly with the bakery.</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="newsletter" id="contact">
+ <div class="wrap newsletter-inner">
+  <div><h2>Sweet things,<br>straight to your inbox.</h2><p>New flavours, special drops and very good reasons to eat cake.</p></div>
+  <form id="newsletterForm">
+   <input type="email" id="newsletterEmail" placeholder="Your email address" required>
+   <button type="submit">COUNT ME IN ↗</button>
+  </form>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="footer-grid">
+   <div class="footer-brand">
+    <a href="#home" class="logo" style="color:var(--cream)">joe's<b>.</b><small>CAKE ATELIER</small></a>
+    <p>For the big days, the little wins and the “I just wanted cake” days. Baked to make you smile.</p>
+   </div>
+   <div class="footer-col"><strong>TAKE A LOOK</strong><a href="#shop">Our Cakes</a><a href="#collections">Collections</a><a href="#occasions">Celebrations</a><a href="#custom">Custom Orders</a></div>
+   <div class="footer-col"><strong>THE DETAILS</strong><a href="#story">Our Story</a><a href="#promise">Our Process</a><a href="#faq">FAQs</a><a href="#contact">Contact</a></div>
+   <div class="footer-col"><strong>STAY A LITTLE SWEET</strong><p>Have a cake idea?</p><a href="#custom">Tell us about it ↗</a><a href="#home">Back to the top ↑</a></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 Joe's Cake Atelier.</span><span>GOOD CAKE. GOOD MOOD. ALWAYS. ✳</span></div>
+ </div>
+</footer>
+
+<button class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+
+<div class="drawer-bg" id="cartBackdrop" onclick="if(event.target===this)closeCart()">
+ <aside class="drawer">
+  <div class="drawer-head"><h3>Your cake bag ✳</h3><button class="close-btn" onclick="closeCart()">×</button></div>
+  <div id="cartItems"></div>
+  <div id="cartFooter" style="display:none">
+   <div class="cart-total"><span>Subtotal</span><span id="cartTotal">₹0</span></div>
+   <button class="btn" style="width:100%" onclick="checkout()">PREPARE MY ORDER ENQUIRY ↗</button>
+   <p style="font-size:10px;color:var(--muted);margin-top:12px">Final availability, price and order confirmation must be agreed with the bakery.</p>
+  </div>
+ </aside>
+</div>
+
+<div class="modal" id="customModal" onclick="if(event.target===this)closeCustom()">
+ <div class="modal-card">
+  <button class="close-btn" style="position:absolute;right:18px;top:12px" onclick="closeCustom()">×</button>
+  <div class="eyebrow">LET'S MAKE SOMETHING SWEET</div>
+  <h3>Your dream cake starts here.</h3>
+  <p>Tell us about your celebration. Prepare your enquiry with all the details in one place.</p>
+  <form id="customForm">
+   <div class="form-grid">
+    <div class="field"><label>Your name</label><input name="name" required placeholder="Your name"></div>
+    <div class="field"><label>Email or phone</label><input name="contact" required placeholder="Contact details"></div>
+    <div class="field"><label>Occasion</label><select name="occasion" required><option value="">Choose one</option><option>Birthday</option><option>Wedding</option><option>Anniversary</option><option>Baby shower</option><option>Corporate event</option><option>Just because</option><option>Other</option></select></div>
+    <div class="field"><label>Servings</label><select name="servings"><option>4–6 people</option><option>8–10 people</option><option>12–15 people</option><option>20+ people</option></select></div>
+    <div class="field"><label>Preferred date</label><input type="date" name="date" id="cakeDate"></div>
+    <div class="field"><label>Budget (₹)</label><input type="number" name="budget" min="0" placeholder="Your budget"></div>
+    <div class="field full"><label>Flavour preference</label><select name="flavour"><option>No preference yet</option><option>Chocolate</option><option>Vanilla</option><option>Strawberry / fruit</option><option>Red velvet</option><option>Caramel</option><option>Let's discuss</option></select></div>
+    <div class="field full"><label>Your cake idea</label><textarea name="idea" placeholder="Colours, design, message, inspiration..."></textarea></div>
+   </div>
+   <button class="btn" type="submit" style="width:100%;margin-top:10px">PREPARE MY ENQUIRY ↗</button>
+  </form>
+ </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const cakes=[
+ {id:1,name:"Midnight Chocolate",cat:"chocolate",type:"CHOCOLATE",price:749,tag:"BESTSELLER",rating:"4.9",img:"photo-1578985545062-69928b1d9587",desc:"Deep chocolate layers with a rich, silky finish."},
+ {id:2,name:"Strawberry Daydream",cat:"fruit",type:"FRUITY",price:699,tag:"BERRY LOVELY",rating:"4.8",img:"photo-1565958011703-44f9829ba187",desc:"A sweet, fruity-inspired cake for bright moments."},
+ {id:3,name:"Vanilla Cloud",cat:"classic",type:"CLASSICS",price:599,tag:"TIMELESS FAVOURITE",rating:"4.9",img:"photo-1464349095431-e9a21285b5f3",desc:"A classic vanilla-inspired cake for any occasion."},
+ {id:4,name:"Red Velvet Affair",cat:"celebration",type:"CELEBRATION",price:799,tag:"MAKE IT SPECIAL",rating:"4.8",img:"photo-1586788680434-30d324b2d46f",desc:"A striking red velvet-inspired celebration choice."},
+ {id:5,name:"Chocolate Dreamscape",cat:"chocolate",type:"CHOCOLATE",price:899,tag:"EXTRA INDULGENT",rating:"5.0",img:"photo-1606313564200-e75d5e30476c",desc:"For those who believe there is no such thing as too much chocolate."},
+ {id:6,name:"Berry Blush",cat:"fruit",type:"FRUITY",price:749,tag:"FRESH PICK",rating:"4.8",img:"photo-1488477181946-6428a0291777",desc:"A playful fruity-inspired option for sweet celebrations."},
+ {id:7,name:"Birthday Main Character",cat:"celebration",type:"CELEBRATION",price:999,tag:"PARTY STARTER",rating:"5.0",img:"photo-1535141192574-5d4897c12636",desc:"A statement-making centrepiece for the birthday table."},
+ {id:8,name:"Caramel Crush",cat:"classic",type:"CLASSICS",price:849,tag:"SWEET SPOT",rating:"4.9",img:"photo-1558301211-0d8c8ddee6ec",desc:"A caramel-inspired treat for your next little celebration."},
+ {id:9,name:"Chocolate Berry Bliss",cat:"chocolate",type:"CHOCOLATE",price:899,tag:"A LITTLE EXTRA",rating:"4.9",img:"photo-1571115177098-24ec42ed204d",desc:"A tempting chocolate-and-berry-inspired combination."},
+ {id:10,name:"Garden Party Cake",cat:"celebration",type:"CELEBRATION",price:1099,tag:"SHOWSTOPPER",rating:"5.0",img:"photo-1464195244916-405fa0a82545",desc:"An elegant centrepiece for your special gathering."},
+ {id:11,name:"Lemon Sunshine",cat:"fruit",type:"FRUITY",price:649,tag:"SUNSHINE PICK",rating:"4.8",img:"photo-1486427944299-d1955d23e34d",desc:"A bright citrus-inspired flavour for a fresh mood."},
+ {id:12,name:"Classic Celebration",cat:"classic",type:"CLASSICS",price:699,tag:"ALWAYS A YES",rating:"4.9",img:"photo-1535254973040-607b474cb50d",desc:"A versatile celebration cake for your favourite people."}
+];
+
+let cart=[];
+let activeFilter="all";
+
+function money(n){return "₹"+Number(n).toLocaleString("en-IN")}
+
+function imageFallback(img,emoji){
+ img.style.display="none";
+ const parent=img.parentElement;
+ if(parent&&!parent.querySelector(".image-fallback")){
+  const fallback=document.createElement("div");
+  fallback.className="image-fallback";
+  fallback.textContent=emoji||"🍰";
+  parent.appendChild(fallback);
+ }
+}
+
+function renderProducts(){
+ const filtered=cakes.filter(c=>activeFilter==="all"||c.cat===activeFilter);
+ document.getElementById("products").innerHTML=filtered.map((c,i)=>`
+  <article class="product-card" style="animation-delay:${i*.04}s">
+   <div class="product-photo">
+    <img src="https://images.unsplash.com/${c.img}?auto=format&fit=crop&w=700&q=80" alt="${c.name}" loading="lazy" onerror="imageFallback(this,'🍰')">
+    <span class="product-label">${c.tag}</span>
+    <button class="add-btn" onclick="addToCart(${c.id})" aria-label="Add ${c.name} to bag">+</button>
+   </div>
+   <div class="product-info">
+    <div class="product-type">${c.type} · ★ ${c.rating}</div>
+    <h3>${c.name}</h3>
+    <p>${c.desc}</p>
+    <div class="product-bottom"><span class="price">${money(c.price)}</span><span class="rating">Made with love ✳</span></div>
+   </div>
+  </article>`).join("");
+}
+
+document.getElementById("filters").addEventListener("click",e=>{
+ const button=e.target.closest("[data-filter]");
+ if(!button)return;
+ chooseFilter(button.dataset.filter);
+});
+
+function chooseFilter(cat){
+ activeFilter=cat;
+ document.querySelectorAll(".filter").forEach(b=>b.classList.toggle("active",b.dataset.filter===cat));
+ renderProducts();
+}
+
+function pickFlavour(button,cat){
+ document.querySelectorAll(".flavour-option").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ const suggestions={
+  chocolate:["Chocolate is calling!","Try Midnight Chocolate or Chocolate Dreamscape for a rich, indulgent mood."],
+  fruit:["Fresh, fruity & fabulous!","Explore Strawberry Daydream, Berry Blush or Lemon Sunshine for fruity-inspired ideas."],
+  classic:["A classic never misses.","Vanilla Cloud, Caramel Crush and Classic Celebration are lovely starting points."],
+  celebration:["Make it a moment!","Explore Birthday Main Character, Garden Party Cake or discuss a custom design with us."]
+ };
+ const result=suggestions[cat];
+ document.getElementById("flavourResult").innerHTML="<strong>"+result[0]+"</strong><br>"+result[1]+"<br><br><button class='btn dark' onclick=\"chooseFilter('"+cat+"');document.getElementById('shop').scrollIntoView()\">EXPLORE THESE CAKES ↗</button>";
+}
+
+function showToast(message){
+ const el=document.getElementById("toast");
+ el.textContent=message;el.classList.add("show");
+ clearTimeout(showToast.timer);
+ showToast.timer=setTimeout(()=>el.classList.remove("show"),2600);
+}
+
+function addToCart(id){
+ const cake=cakes.find(c=>c.id===id);
+ const existing=cart.find(c=>c.id===id);
+ if(existing)existing.qty++;
+ else cart.push({...cake,qty:1});
+ updateCart();
+ showToast(cake.name+" added to your bag ✳");
+}
+
+function removeFromCart(id){
+ cart=cart.filter(c=>c.id!==id);
+ updateCart();
+}
+
+function updateCart(){
+ document.getElementById("cartCount").textContent=cart.reduce((n,c)=>n+c.qty,0);
+ const container=document.getElementById("cartItems");
+ const footer=document.getElementById("cartFooter");
+ if(!cart.length){
+  container.innerHTML="<div class='cart-empty'><div style='font-size:48px;margin-bottom:15px'>🍰</div>Your cake bag is waiting for something sweet.<br><br><a href='#shop' onclick='closeCart()' style='color:var(--coral);font-weight:800'>EXPLORE THE CAKES ↗</a></div>";
+  footer.style.display="none";return;
+ }
+ container.innerHTML=cart.map(c=>`
+  <div class="cart-item">
+   <img src="https://images.unsplash.com/${c.img}?auto=format&fit=crop&w=150&q=70" alt="${c.name}" onerror="imageFallback(this,'🍰')">
+   <div><h4>${c.name}</h4><p>${money(c.price)} × ${c.qty}</p><p style="font-weight:800;color:var(--ink)">${money(c.price*c.qty)}</p></div>
+   <button class="remove" onclick="removeFromCart(${c.id})">REMOVE</button>
+  </div>`).join("");
+ document.getElementById("cartTotal").textContent=money(cart.reduce((n,c)=>n+c.price*c.qty,0));
+ footer.style.display="block";
+}
+
+function openCart(){updateCart();document.getElementById("cartBackdrop").classList.add("open");document.body.style.overflow="hidden"}
+function closeCart(){document.getElementById("cartBackdrop").classList.remove("open");document.body.style.overflow=""}
+function openCustom(){document.getElementById("customModal").classList.add("open");document.body.style.overflow="hidden"}
+function closeCustom(){document.getElementById("customModal").classList.remove("open");document.body.style.overflow=""}
+
+function checkout(){
+ const lines=cart.map(c=>`${c.name} × ${c.qty} — ${money(c.price*c.qty)}`).join("\n");
+ const total=money(cart.reduce((n,c)=>n+c.price*c.qty,0));
+ showOrderPreview("Cake order enquiry",`JOE'S CAKE ATELIER — ORDER ENQUIRY\n\n${lines}\n\nSubtotal: ${total}\n\nPlease confirm availability, final pricing and order arrangements.`);
+}
+
+document.getElementById("customForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const data=Object.fromEntries(new FormData(e.target).entries());
+ const message=`JOE'S CAKE ATELIER — CUSTOM CAKE ENQUIRY
+
+Name: ${data.name}
+Contact: ${data.contact}
+Occasion: ${data.occasion}
+Servings: ${data.servings}
+Preferred date: ${data.date||"Not specified"}
+Budget: ${data.budget?money(Number(data.budget)):"Not specified"}
+Flavour: ${data.flavour}
+Cake idea: ${data.idea||"Not specified"}
+
+Please confirm availability, final price and next steps.`;
+ closeCustom();
+ showOrderPreview("Your custom cake enquiry",message);
+});
+
+function showOrderPreview(title,message){
+ const old=document.getElementById("orderPreview");
+ if(old)old.remove();
+ const modal=document.createElement("div");
+ modal.id="orderPreview";modal.className="modal open";
+ const card=document.createElement("div");card.className="modal-card";
+ const close=document.createElement("button");
+ close.className="close-btn";close.textContent="×";
+ close.style.cssText="position:absolute;right:18px;top:12px";
+ close.onclick=()=>{modal.remove();document.body.style.overflow=""};
+ const eyebrow=document.createElement("div");eyebrow.className="eyebrow";eyebrow.textContent="ALMOST SOMETHING SWEET";
+ const heading=document.createElement("h3");heading.textContent=title;
+ const description=document.createElement("p");description.textContent="Review your enquiry, copy it, and send it to your bakery through your preferred contact method.";
+ const textarea=document.createElement("textarea");textarea.id="orderMessage";textarea.value=message;
+ textarea.style.cssText="width:100%;min-height:220px;padding:13px;border:1px solid var(--line);background:white;font:12px/1.7 'DM Sans',sans-serif";
+ const copy=document.createElement("button");copy.className="btn";copy.style.cssText="width:100%;margin-top:14px";copy.textContent="COPY MY ENQUIRY ↗";copy.onclick=copyOrder;
+ const note=document.createElement("p");note.style.cssText="font-size:10px;margin-top:12px";note.textContent="This prepares your message only. Actual orders and payments need a connected business contact and order service.";
+ card.append(close,eyebrow,heading,description,textarea,copy,note);
+ modal.appendChild(card);modal.addEventListener("click",e=>{if(e.target===modal){modal.remove();document.body.style.overflow=""}});
+ document.body.appendChild(modal);document.body.style.overflow="hidden";
+}
+
+async function copyOrder(){
+ const textarea=document.getElementById("orderMessage");
+ try{
+  if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(textarea.value);
+  else{textarea.select();if(!document.execCommand("copy"))throw Error("copy failed")}
+  showToast("Enquiry copied ✳");
+ }catch(e){textarea.select();showToast("Select the message and copy it manually")}
+}
+
+function toggleFaq(button){
+ const item=button.closest(".faq-item");
+ const open=item.classList.toggle("open");
+ button.querySelector("span").textContent=open?"−":"+";
+}
+
+const reviews=[
+ {quote:"“The best celebrations aren't always the biggest. Sometimes they're just <span>one perfect slice</span> shared with your favourite people.”",by:"THE JOE'S CAKE ATELIER PHILOSOPHY"},
+ {quote:"“A little sweetness can turn an ordinary day into <span>a memory worth keeping.</span>”",by:"A REMINDER TO CELEBRATE THE LITTLE THINGS"},
+ {quote:"“Dream up your colours, imagine your flavours and make your next celebration <span>uniquely yours.</span>”",by:"YOUR IDEA. YOUR MOMENT. YOUR CAKE."}
+];
+function showReview(index){
+ document.getElementById("reviewQuote").innerHTML=reviews[index].quote;
+ document.getElementById("reviewBy").textContent=reviews[index].by;
+ document.querySelectorAll(".review-dot").forEach((d,i)=>d.classList.toggle("active",i===index));
+}
+
+document.getElementById("newsletterForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ showToast("Thanks for your interest! Connect a mailing-list service to save subscriptions.");
+ e.target.reset();
+});
+
+document.querySelectorAll("nav a").forEach(a=>a.addEventListener("click",()=>document.getElementById("nav").classList.remove("open")));
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"){
+  closeCart();closeCustom();
+  const preview=document.getElementById("orderPreview");
+  if(preview)preview.remove();
+  document.body.style.overflow="";
+ }
+});
+document.getElementById("cakeDate").min=new Date().toISOString().split("T")[0];
+
+renderProducts();
+updateCart();
+</script>
+</body>
+</html>
+```
